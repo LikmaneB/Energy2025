@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الطاقة في الجزائر: إنجازات ورؤية 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f8fafc;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px;
+            max-height: 350px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+                max-height: 400px;
+            }
+        }
+        .donut-center-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            text-align: center;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-[#003554]">
+
+    <header class="bg-[#051923] text-white p-6 md:p-10 shadow-lg">
+        <div class="container mx-auto text-center">
+            <h1 class="text-3xl md:text-5xl font-extrabold mb-2">الطاقة في الجزائر</h1>
+            <h2 class="text-xl md:text-2xl font-light text-[#00A6FB]">إنجازات الحاضر ورؤية المستقبل (2026)</h2>
+        </div>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+
+        <section id="kpis" class="mb-12">
+            <div class="text-center mb-8 max-w-3xl mx-auto">
+                <h3 class="text-3xl md:text-4xl font-bold text-[#051923] mb-4">التغطية الوطنية: أولوية تتحقق</h3>
+                <p class="text-lg text-gray-700">
+                    بفضل برنامج رئيس الجمهورية، حقق قطاع الطاقة قفزة نوعية في تلبية الاحتياجات الأساسية للسكان والاقتصاد، مع تسجيل نسب تغطية شبه كاملة بالكهرباء ونسب متقدمة جداً في الغاز.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h4 class="text-2xl font-semibold text-center mb-4 text-[#003554]">التغطية بالكهرباء</h4>
+                    <div class="chart-container" style="max-height: 300px; height: 250px;">
+                        <div class="donut-center-text">
+                            <span class="text-5xl font-extrabold text-[#00A6FB]">99%</span>
+                        </div>
+                        <canvas id="electricityCoverageChart"></canvas>
+                    </div>
+                    <p class="text-center text-gray-600 mt-4 text-lg">أكثر من <strong>12.5 مليون زبون</strong> يتمتعون بخدمة الكهرباء عبر الوطن.</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h4 class="text-2xl font-semibold text-center mb-4 text-[#003554]">التغطية بالغاز</h4>
+                    <div class="chart-container" style="max-height: 300px; height: 250px;">
+                        <div class="donut-center-text">
+                            <span class="text-5xl font-extrabold text-[#0582CA]">72%</span>
+                        </div>
+                        <canvas id="gasCoverageChart"></canvas>
+                    </div>
+                    <p class="text-center text-gray-600 mt-4 text-lg">أكثر من <strong>8.2 ملايين زبون</strong> مربوطون بشبكة الغاز الطبيعي.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="expansion" class="mb-12">
+            <div class="text-center mb-8 max-w-3xl mx-auto">
+                <h3 class="text-3xl md:text-4xl font-bold text-[#051923] mb-4">توسيع الشبكات (منذ 2002)</h3>
+                <p class="text-lg text-gray-700">
+                    تواصلت جهود الدولة لربط المزيد من المنازل بالشبكات الطاقوية، مما أدى إلى ربط ملايين المنازل بالغاز والكهرباء في العقدين الأخيرين.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h4 class="text-2xl font-semibold text-center mb-4 text-[#003554]">قاعدة العملاء</h4>
+                    <div class="chart-container">
+                        <canvas id="customerBaseChart"></canvas>
+                    </div>
+                    <p class="text-center text-gray-600 mt-4">يوضح الرسم البياني الفارق في أعداد الزبائن بين شبكتي الكهرباء والغاز، مما يعكس الأولوية المعطاة لكلا الموردين.</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h4 class="text-2xl font-semibold text-center mb-4 text-[#003554]">المنازل المربوطة (منذ 2002)</h4>
+                    <div class="chart-container">
+                        <canvas id="homesConnectedChart"></canvas>
+                    </div>
+                    <p class="text-center text-gray-600 mt-4">تم إعطاء دفعة قوية للربط بشبكة الغاز، حيث تم ربط أكثر من 2.4 مليون منزل بالغاز مقابل 456 ألف منزل بالكهرباء.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="economy" class="mb-12">
+            <div class="text-center mb-8 max-w-3xl mx-auto">
+                <h3 class="text-3xl md:text-4xl font-bold text-[#051923] mb-4">الطاقة كقاطرة للاقتصاد</h3>
+                <p class="text-lg text-gray-700">
+                    يلعب قطاع الطاقة دوراً محورياً في دعم الاستثمار المحلي، خاصة في القطاع الفلاحي والصناعي، عبر توفير الربط الطاقوي للمستثمرات والمناطق الصناعية.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white rounded-lg shadow-md p-6 flex flex-col justify-center items-center h-full">
+                    <h4 class="text-2xl font-semibold text-center mb-4 text-[#003554]">دعم القطاع الفلاحي</h4>
+                    <div class="text-center">
+                        <span class="text-6xl md:text-7xl font-extrabold text-[#00A6FB]">95,000+</span>
+                        <p class="text-2xl text-gray-700 mt-2">مستثمرة فلاحية مربوطة بالكهرباء</p>
+                        <p class="text-lg text-[#0582CA] font-semibold mt-4">الهدف: 100,000 مستثمرة بنهاية 2025</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h4 class="text-2xl font-semibold text-center mb-4 text-[#003554]">ربط المناطق الصناعية ومناطق النشاط</h4>
+                    <div class="chart-container">
+                        <canvas id="zonesConnectionChart"></canvas>
+                    </div>
+                    <p class="text-center text-gray-600 mt-4">يظهر الرسم البياني جهود ربط المناطق الاقتصادية بالكهرباء والغاز لدفع عجلة الاستثمار.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="social-env" class="mb-12">
+            <div class="text-center mb-8 max-w-3xl mx-auto">
+                <h3 class="text-3xl md:text-4xl font-bold text-[#051923] mb-4">مشاريع اجتماعية وبيئية</h3>
+                <p class="text-lg text-gray-700">
+                    يواكب القطاع التحولات العالمية والمحلية عبر مشاريع تدعم النقل النظيف، والأمن المائي، وسلامة المواطنين.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                    <span class="text-6xl" role="img" aria-label="charging station">⚡</span>
+                    <h4 class="text-2xl font-semibold my-3 text-[#003554]">النقل الكهربائي</h4>
+                    <p class="text-4xl font-bold text-[#00A6FB]">1,000</p>
+                    <p class="text-lg text-gray-600 mt-2">نقطة شحن للسيارات الكهربائية تم إنجازها.</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                    <span class="text-6xl" role="img" aria-label="water drop">💧</span>
+                    <h4 class="text-2xl font-semibold my-3 text-[#003554]">الأمن المائي</h4>
+                    <p class="text-4xl font-bold text-[#0582CA]">5 + 3</p>
+                    <p class="text-lg text-gray-600 mt-2">محطات تحلية مربوطة بالكهرباء، و 3 قيد الدراسة.</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                    <span class="text-6xl" role="img" aria-label="warning sign">⚠️</span>
+                    <h4 class="text-2xl font-semibold my-3 text-[#003554]">سلامة المواطن</h4>
+                    <p class="text-lg text-gray-600 mt-2 pt-5">
+                        إطلاق عملية تركيب <strong>مجانية</strong> لأجهزة خفض انبعاث غاز أحادي أكسيد الكربون عبر فروع سونلغاز.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="transition" class="mb-12">
+            <div class="text-center mb-8 max-w-3xl mx-auto">
+                <h3 class="text-3xl md:text-4xl font-bold text-[#051923] mb-4">الانتقال الطاقوي: نحو مستقبل أخضر</h3>
+                <p class="text-lg text-gray-700">
+                    تتبنى الجزائر استراتيجية طموحة للانتقال الطاقوي، تستهدف إنتاج 15 ألف ميغاواط من مصادر متجددة بحلول 2035، مع تطوير قطاع الهيدروجين الأخضر الواعد.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h4 class="text-2xl font-semibold text-center mb-4 text-[#003554]">هدف 15,000 ميغاواط من الطاقة المتجددة (2035)</h4>
+                    <div class="chart-container">
+                        <canvas id="renewableGoalChart"></canvas>
+                    </div>
+                    <p class="text-center text-gray-600 mt-4">انطلقت المرحلة الأولى بالفعل بقدرة 3,200 ميغاواط عبر 14 ولاية، مما يمثل خطوة هامة نحو تحقيق الهدف الاستراتيجي.</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 flex flex-col justify-center">
+                    <h4 class="text-2xl font-semibold mb-4 text-[#003554]">محاور استراتيجية</h4>
+                    <ul class="space-y-4 text-lg text-gray-700">
+                        <li class="flex items-start">
+                            <span class="text-[#00A6FB] font-bold text-2xl ltr:mr-3 rtl:ml-3">●</span>
+                            <div>
+                                <strong class="text-[#003554]">الهيدروجين الأخضر:</strong>
+                                الانتهاء من إعداد استراتيجية وطنية شاملة لتطوير هذا القطاع الواعد.
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-[#0582CA] font-bold text-2xl ltr:mr-3 rtl:ml-3">●</span>
+                            <div>
+                                <strong class="text-[#003554]">محور طاقوي إقليمي:</strong>
+                                تعزيز مكانة الجزائر عبر مشروع الربط الكهربائي بين شمال وجنوب المتوسط.
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <section id="future" class="mb-12">
+            <div class="text-center mb-8 max-w-3xl mx-auto">
+                <h3 class="text-3xl md:text-4xl font-bold text-[#051923] mb-4">ميزانية 2026 ومشاريع المستقبل</h3>
+                <p class="text-lg text-gray-700">
+                    ستدعم ميزانية 2026 مواصلة جهود الربط، وتطوير الطاقات المتجددة، وإطلاق مشاريع نوعية جديدة، مع التركيز على خلق فرص عمل.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <div class="bg-white rounded-lg shadow-md p-6 md:col-span-2">
+                    <h4 class="text-2xl font-semibold mb-4 text-[#003554]">مشاريع استراتيجية قادمة</h4>
+                    <ul class="space-y-4 text-lg text-gray-700">
+                        <li class="flex items-start">
+                            <span class="text-[#006494] font-bold text-2xl ltr:mr-3 rtl:ml-3">●</span>
+                            <div>
+                                <strong class="text-[#003554]">غاز البترول المميع:</strong>
+                                إنجاز محطتين في عين قزام وبرج باجي مختار لتعميم التغطية بالغاز.
+                            </div>
+                        </li>
+                        <li class="flex flex-col items-start">
+                            <div class="flex items-center w-full justify-between">
+                                <div class="flex items-start">
+                                    <span class="text-[#003554] font-bold text-2xl ltr:mr-3 rtl:ml-3">●</span>
+                                    <div>
+                                        <strong class="text-[#003554]">الأبحاث النووية:</strong>
+                                        تجهيز مركز لإنتاج النظائر المشعة والمستحضرات الصيدلانية الإشعاعية.
+                                    </div>
+                                </div>
+                                <button id="analyzeNuclearProject" class="bg-[#00A6FB] text-white py-1 px-3 rounded-full hover:bg-[#0582CA] transition text-sm flex items-center shrink-0">
+                                    تحليل الأثر ✨
+                                </button>
+                            </div>
+                            <div id="nuclearProjectResult" class="mt-4 w-full p-4 bg-blue-50 border-r-4 border-[#00A6FB] rounded-lg hidden">
+                                <p class="text-sm font-semibold text-[#003554] mb-2" id="nuclearProjectTitle">تحليل الأثر (Gemini Search)</p>
+                                <div id="nuclearProjectContent" class="text-gray-700 text-base"></div>
+                                <div id="nuclearProjectSources" class="mt-3 text-xs text-gray-500"></div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h4 class="text-2xl font-semibold text-center mb-4 text-[#003554]">خلق فرص العمل (2026)</h4>
+                    <div class="chart-container" style="max-height: 300px; height: 250px;">
+                        <canvas id="jobsChart"></canvas>
+                    </div>
+                    <p class="text-center text-gray-600 mt-4">من المتوقع توفير <strong>618 منصب عمل جديد</strong>، منها 297 منصب (حوالي 48%) في ولايات الجنوب.</p>
+                </div>
+                
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-[#051923] text-gray-300 p-6 text-center mt-12">
+        <p>قطاع الطاقة والطاقات المتجددة: ركيزة أساسية للاستقرار والازدهار الاقتصادي للجزائر.</p>
+        <p class="text-sm mt-2">عرض ملخص أمام المجلس الشعبي الوطني - أكتوبر 2025</p>
+    </footer>
+
+    <script>
+        
+        const API_KEY = ""; 
+        const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${API_KEY}`;
+        
+        const chartColors = ['#00A6FB', '#0582CA', '#006494', '#003554'];
+        const chartColorsAlt = ['#0582CA', '#E0E0E0'];
+        const chartColorsDonut = ['#00A6FB', '#E0E0E0'];
+
+        const tooltipTitleCallback = (tooltipItems) => {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) {
+                return label.join(' ');
+            } else {
+                return label;
+            }
+        };
+        
+        const defaultChartOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                tooltip: {
+                    callbacks: {
+                        title: tooltipTitleCallback
+                    },
+                    rtl: true,
+                    bodyFont: { family: 'Tajawal' },
+                    titleFont: { family: 'Tajawal' }
+                },
+                legend: {
+                    labels: {
+                        font: { family: 'Tajawal', size: 14 }
+                    }
+                }
+            },
+            scales: {
+                x: {
+                    ticks: { font: { family: 'Tajawal' } },
+                    grid: { display: false }
+                },
+                y: {
+                    ticks: { font: { family: 'Tajawal' } },
+                    beginAtZero: true
+                }
+            }
+        };
+
+        const defaultDoughnutOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '75%',
+            plugins: {
+                tooltip: {
+                    callbacks: {
+                        title: tooltipTitleCallback
+                    },
+                    rtl: true,
+                    bodyFont: { family: 'Tajawal' },
+                    titleFont: { family: 'Tajawal' }
+                },
+                legend: { display: false }
+            }
+        };
+        
+        async function fetchGeminiData(userQuery, systemPrompt, elementId, buttonId, maxRetries = 5) {
+            const resultElement = document.getElementById(elementId);
+            const button = document.getElementById(buttonId);
+            
+            resultElement.classList.remove('hidden');
+            resultElement.style.backgroundColor = '#dbeafe'; 
+            document.getElementById('nuclearProjectContent').innerHTML = '<span class="text-[#003554] font-bold">... جاري تحليل الأثر بالاعتماد على البيانات الحديثة</span>';
+            document.getElementById('nuclearProjectSources').innerHTML = '';
+            button.disabled = true;
+            button.textContent = 'تحليل...';
+
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                tools: [{ "google_search": {} }],
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                }
+            };
+
+            for (let attempt = 0; attempt < maxRetries; attempt++) {
+                try {
+                    const response = await fetch(API_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        if (response.status === 429 && attempt < maxRetries - 1) {
+                            await new Promise(resolve => setTimeout(resolve, Math.pow(2, attempt) * 1000));
+                            continue;
+                        }
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+
+                    const result = await response.json();
+                    const candidate = result.candidates?.[0];
+
+                    if (candidate && candidate.content?.parts?.[0]?.text) {
+                        let text = candidate.content.parts[0].text;
+                        let sources = [];
+                        const groundingMetadata = candidate.groundingMetadata;
+
+                        if (groundingMetadata && groundingMetadata.groundingAttributions) {
+                            sources = groundingMetadata.groundingAttributions
+                                .map(attribution => ({
+                                    uri: attribution.web?.uri,
+                                    title: attribution.web?.title,
+                                }))
+                                .filter(source => source.uri && source.title);
+                        }
+
+                        document.getElementById('nuclearProjectContent')
